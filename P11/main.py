@@ -67,6 +67,22 @@ def tambah_matkul(payload: MatkulIn):
     DATA.append(baru)
     return baru
 
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, payload: MatkulIn):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA[i] = {
+                "kode": kode,
+                "nama": payload.nama,
+                "sks": payload.sks,
+            }
+            return DATA[i]
+
+    raise HTTPException(
+        status_code=404,
+        detail=f"Matkul {kode} tidak ditemukan",
+    )
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
