@@ -40,6 +40,10 @@ def ambil_matkul(kode: str):
         detail=f"Matkul {kode} tidak ditemukan",
     )
 
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}! Selamat datang di API KRS."}
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
