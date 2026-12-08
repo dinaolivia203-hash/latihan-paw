@@ -11,9 +11,23 @@ DATA: list[dict] = [
     {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
 ]
 
+A = 3  # digit terakhir NIM; kalau 0, pakai 5
+BATAS_BAWAAN = 5 + A
+
+
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
+
+
+@app.get("/matkul")
+def daftar_matkul(sks: int | None = None, batas: int = BATAS_BAWAAN):
+    hasil = DATA
+
+    if sks is not None:
+        hasil = [m for m in hasil if m["sks"] == sks]
+
+    return hasil[:batas]
 
 app.add_middleware(
     CORSMiddleware,
