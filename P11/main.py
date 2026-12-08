@@ -4,6 +4,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="API KRS")
 
+class MatkulIn(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+
+
+class MatkulOut(BaseModel):
+    kode: str
+    nama: str
+    sks: int
+
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
     {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
