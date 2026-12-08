@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tugas 3 Pemrograman Aplikasi Web - Dina Olivia</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm 14mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #111827;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        margin: 0;
+      }
+      h1 {
+        font-size: 19pt;
+        margin: 0 0 2mm;
+      }
+      h2 {
+        font-size: 12.5pt;
+        margin: 6mm 0 2mm;
+        padding-bottom: 1.2mm;
+        border-bottom: 1.5px solid #4338ca;
+        color: #312e81;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      h3 {
+        font-size: 10.5pt;
+        margin: 3mm 0 1mm;
+        color: #312e81;
+      }
+      p {
+        margin: 1.5mm 0;
+      }
+      ul {
+        margin: 1.5mm 0;
+        padding-left: 5mm;
+      }
+      li {
+        margin: 0.8mm 0;
+      }
+      .kop {
+        border-bottom: 3px solid #4338ca;
+        padding-bottom: 3mm;
+        margin-bottom: 4mm;
+      }
+      .kop .label {
+        font-size: 8.5pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #4338ca;
+        font-weight: 700;
+      }
+      .identitas {
+        display: flex;
+        gap: 6mm;
+        flex-wrap: wrap;
+        font-size: 9.8pt;
+        margin-top: 2mm;
+      }
+      .identitas span b {
+        color: #374151;
+      }
+      .tautan {
+        font-size: 9.2pt;
+        word-break: break-all;
+        color: #1d4ed8;
+      }
+      table.data {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        margin: 2mm 0;
+      }
+      table.data th,
+      table.data td {
+        border: 1px solid #cbd5e1;
+        padding: 1.6mm 2mm;
+        text-align: left;
+        vertical-align: top;
+      }
+      table.data th {
+        background: #eef2ff;
+        color: #312e81;
+        font-size: 8.4pt;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.8pt;
+        background: #f1f5f9;
+        padding: 0 1mm;
+        border-radius: 1mm;
+      }
+      .diagram {
+        display: flex;
+        align-items: center;
+        gap: 5mm;
+        margin: 3mm 0 4mm;
+        page-break-inside: avoid;
+      }
+      .tabel-box {
+        border: 1.6px solid #4338ca;
+        border-radius: 2mm;
+        overflow: hidden;
+        width: 62mm;
+        font-size: 8.3pt;
+      }
+      .tabel-box .judul {
+        background: #4338ca;
+        color: #fff;
+        font-weight: 700;
+        padding: 1.6mm 2mm;
+        font-size: 9pt;
+      }
+      .tabel-box table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .tabel-box td {
+        padding: 1.1mm 2mm;
+        border-top: 1px solid #e2e8f0;
+      }
+      .tabel-box td:first-child {
+        font-weight: 600;
+        width: 45%;
+      }
+      .tabel-box .kunci {
+        color: #b45309;
+        font-size: 7.4pt;
+        font-weight: 700;
+      }
+      .panah {
+        text-align: center;
+        color: #4338ca;
+        font-weight: 700;
+        font-size: 8.4pt;
+        width: 26mm;
+      }
+      .panah .garis {
+        font-size: 16pt;
+        line-height: 1;
+      }
+      .gambar {
+        border: 1px solid #cbd5e1;
+        border-radius: 2mm;
+        overflow: hidden;
+        margin: 2mm 0 3mm;
+        page-break-inside: avoid;
+      }
+      .gambar img {
+        width: 100%;
+        max-height: 168mm;
+        display: block;
+        margin: 0 auto;
+        object-fit: contain;
+      }
+      .gambar .ket {
+        background: #f8fafc;
+        border-top: 1px solid #cbd5e1;
+        padding: 1.6mm 2.5mm;
+        font-size: 8.4pt;
+        color: #475569;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 2.5mm 3mm;
+        border-radius: 2mm;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.1pt;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        margin: 2mm 0;
+        page-break-inside: avoid;
+      }
+      .catatan {
+        background: #eef2ff;
+        border-left: 4px solid #4338ca;
+        padding: 2.5mm 3mm;
+        border-radius: 0 2mm 2mm 0;
+        font-size: 9.4pt;
+        page-break-inside: avoid;
+      }
+      .dua-kolom {
+        display: flex;
+        gap: 5mm;
+      }
+      .dua-kolom > div {
+        flex: 1;
+      }
+      .halaman-baru {
+        page-break-before: always;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kop">
+      <div class="label">Tugas 3 Pemrograman Aplikasi Web</div>
+      <h1>Inventaris Laboratorium dengan PostgreSQL</h1>
+      <div class="identitas">
+        <span><b>Nama:</b> Dina Olivia</span>
+        <span><b>NIM:</b> 124140213</span>
+        <span><b>Kelas:</b> RA</span>
+        <span><b>Tema UTS:</b> Inventaris Laboratorium</span>
+      </div>
+    </div>
+
+    <h2>Tautan Repository dan Commit</h2>
+    <p>
+      Repository latihan:
+      <span class="tautan"
+        >https://github.com/dinaolivia203-hash/latihan-paw</span
+      >
+    </p>
+    <table class="data">
+      <tr>
+        <th style="width: 30%">Bagian</th>
+        <th>Tautan commit</th>
+      </tr>
+      <tr>
+        <td>Bagian 1 (query.sql)</td>
+        <td class="tautan">
+          https://github.com/dinaolivia203-hash/latihan-paw/commit/298fbeb58f97b59cc166acd73e66603ebd2116e7
+        </td>
+      </tr>
+      <tr>
+        <td>Bagian 2 dan 3 (SQLAlchemy, Alembic, API)</td>
+        <td class="tautan">
+          https://github.com/dinaolivia203-hash/latihan-paw/commit/cbcf79dd24103305f6d2aff504521ceedd1df1a5
+        </td>
+      </tr>
+      <tr>
+        <td>Bagian 4 (API dan website UTS)</td>
+        <td class="tautan">
+          https://github.com/dinaolivia203-hash/latihan-paw/commit/25ce5ee79e8f391715e7258bae6bb9359dc957b0
+        </td>
+      </tr>
+    </table>
+    <p>
+      Berkas dikerjakan di folder <code>P12</code>. API UTS ada di
+      <code>P12/uts/api</code> (port 8001, basis data
+      <code>uts_124140213</code>) dan website ada di
+      <code>P12/uts/web</code> (port 3000). Password basis data hanya disimpan
+      di berkas <code>.env</code> yang tidak ikut di-commit.
+    </p>
+
+    <h2>Diagram Tabel</h2>
+    <div class="diagram">
+      <div class="tabel-box">
+        <div class="judul">kategori</div>
+        <table>
+          <tr>
+            <td>id <span class="kunci">PK</span></td>
+            <td>serial, not null</td>
+          </tr>
+          <tr>
+            <td>nama</td>
+            <td>varchar(50), unique, not null</td>
+          </tr>
+          <tr>
+            <td>deskripsi</td>
+            <td>text, null</td>
+          </tr>
+        </table>
+      </div>
+      <div class="panah">
+        <div>1</div>
+        <div class="garis">&#10231;</div>
+        <div>N</div>
+        <div>kategori_id</div>
+      </div>
+      <div class="tabel-box">
+        <div class="judul">item</div>
+        <table>
+          <tr>
+            <td>id <span class="kunci">PK</span></td>
+            <td>serial, not null</td>
+          </tr>
+          <tr>
+            <td>nama</td>
+            <td>varchar(100), not null</td>
+          </tr>
+          <tr>
+            <td>kode_alat</td>
+            <td>varchar(20), unique, not null</td>
+          </tr>
+          <tr>
+            <td>jumlah</td>
+            <td>integer, not null, check &gt;= 0</td>
+          </tr>
+          <tr>
+            <td>kondisi</td>
+            <td>varchar(20), check baik / rusak / perlu servis</td>
+          </tr>
+          <tr>
+            <td>kategori_id <span class="kunci">FK</span></td>
+            <td>integer, referensi kategori.id</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <p>
+      Satu kategori memiliki banyak item (relasi satu ke banyak). Kunci asing
+      <code>item.kategori_id</code> menjaga agar item tidak bisa dipakai tanpa
+      kategori yang valid, sedangkan <code>CHECK</code> membatasi jumlah minimal
+      0 dan nilai kondisi hanya tiga pilihan.
+    </p>
+
+    <div class="catatan">
+      <b>Kenapa memakai dua tabel?</b> Kategori tidak perlu diulang di setiap
+      baris item. Jika nama kategori berubah, cukup ubah satu baris di tabel
+      <code>kategori</code>, dan semua item otomatis mengikuti. Data juga jadi
+      lebih rapi dan tidak mudah salah ketik.
+    </div>
+
+    <div class="halaman-baru"></div>
+
+    <h2>Tangkapan Halaman /docs</h2>
+    <div class="gambar">
+      <img src="docs-api-crop.png" alt="Halaman dokumentasi API" />
+      <div class="ket">
+        Halaman <code>http://127.0.0.1:8001/docs</code> berisi seluruh endpoint
+        kategori dan item: GET, POST, PUT, DELETE.
+      </div>
+    </div>
+
+    <h2>Tangkapan Website UTS</h2>
+    <div class="gambar">
+      <img src="web-crop.png" alt="Halaman website inventaris laboratorium" />
+      <div class="ket">
+        Website <code>http://localhost:3000</code> dibuat dengan Next.js (App Router) dan menampilkan 10 alat serta 4
+        kategori. Data diambil dengan <code>fetch</code> ke API, bukan dari
+        <code>localStorage</code>.
+      </div>
+    </div>
+
+    <div class="halaman-baru"></div>
+
+    <h2>Bukti Data Setelah Restart</h2>
+    <p>
+      Server API dihentikan, lalu dinyalakan kembali. Setelah restart, data yang
+      sama masih dikembalikan oleh <code>GET /item</code> karena tersimpan di
+      PostgreSQL.
+    </p>
+    <pre>PS&gt; python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+INFO:     Started server process [5348]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001
+INFO:     127.0.0.1 - "POST /item HTTP/1.1" 201 Created
+
+# server dimatikan
+PS&gt; Stop-Process -Id 5348 -Force
+
+# lalu dinyalakan lagi dengan proses baru
+PS&gt; python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+INFO:     Started server process [29196]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001
+
+PS&gt; Invoke-RestMethod http://127.0.0.1:8001/item
+id nama              kode_alat jumlah kondisi
+-- ----              --------- ------ -------
+ 9 Kabel Crossover   KBJ-003       30 baik
+ 7 Kabel Fiber Optik KBJ-002        5 baik
+ 1 Kabel Straight    KBJ-001       20 baik
+ 8 Keyboard          PI-002        30 perlu servis
+ 5 Kursi             PR-002        35 rusak
+ 4 Meja              PR-001        35 baik
+ 2 Mikrofon          PI-001         3 rusak
+ 3 Monitor           PO-001        30 perlu servis
+10 Mouse             PI-003        30 baik
+ 6 Proyektor         PO-002         2 baik</pre>
+
+    <div class="halaman-baru"></div>
+
+    <h2>Website Setelah Restart</h2>
+    <div class="gambar">
+      <img src="web-restart-crop.png" alt="Website setelah server restart" />
+      <div class="ket">
+        Website setelah API dinyalakan ulang: daftar alat langsung termuat lagi
+        dari PostgreSQL lewat <code>fetch</code>.
+      </div>
+    </div>
+
+    <h2>Ringkasan Perubahan</h2>
+    <ul>
+      <li>
+        <b>Bagian 1:</b> query <code>CREATE DATABASE</code>, <code>INSERT</code>
+        data mahasiswa dan KRS, <code>JOIN</code> tiga tabel, serta
+        <code>GROUP BY</code> dengan <code>HAVING</code> disimpan di
+        <code>P12/query.sql</code>.
+      </li>
+      <li>
+        <b>Bagian 2:</b> <code>app/database.py</code> dan model
+        <code>Matkul</code> memakai SQLAlchemy. <code>coba.py</code> mencetak
+        mata kuliah SKS 3 urut nama. <code>tambah_matkul.py</code> memakai
+        <code>commit()</code> sehingga data tetap ada saat dijalankan dua kali,
+        sedangkan <code>tambah_tanpa_commit.py</code> kehilangan data karena
+        session ditutup tanpa commit (rollback).
+      </li>
+      <li>
+        <b>Bagian 3:</b> Alembic membuat migrasi tabel <code>matkul</code> dan
+        kolom <code>deskripsi</code>. API P12 kini memakai PostgreSQL dengan
+        <code>GET</code>, <code>GET /{kode}</code>, <code>POST</code>,
+        <code>PUT</code> (404 bila tidak ada), dan <code>DELETE</code>.
+      </li>
+      <li>
+        <b>Bagian 4:</b> tabel <code>kategori</code> dan <code>item</code>
+        dibuat lewat migrasi Alembic. API CRUD berjalan di port 8001 dan website
+        memakai <code>fetch</code> ke API, tanpa <code>localStorage</code>.
+      </li>
+    </ul>
+  </body>
+</html>
+
