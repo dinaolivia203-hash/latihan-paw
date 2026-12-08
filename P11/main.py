@@ -55,6 +55,18 @@ def ambil_matkul(kode: str):
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}! Selamat datang di API KRS."}
 
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(payload: MatkulIn):
+    if any(m["kode"] == payload.kode for m in DATA):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Kode {payload.kode} sudah terdaftar",
+        )
+
+    baru = payload.model_dump()
+    DATA.append(baru)
+    return baru
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
