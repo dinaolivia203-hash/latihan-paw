@@ -1,4 +1,4 @@
-from fastapi import Depends, FastAPI, HTTPException, Response
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -47,14 +47,6 @@ def daftar_matkul(sks: int | None = None, db: Session = Depends(get_db)):
     return db.scalars(query).all()
 
 
-@app.get("/matkul/{kode}", response_model=MatkulOut)
-def ambil_matkul(kode: str, db: Session = Depends(get_db)):
-    matkul = db.scalar(select(Matkul).where(Matkul.kode == kode))
-    if not matkul:
-        raise HTTPException(status_code=404, detail=f"Matkul {kode} tidak ditemukan")
-    return matkul
-
-
 @app.post("/matkul", response_model=MatkulOut, status_code=201)
 def tambah_matkul(payload: MatkulIn, db: Session = Depends(get_db)):
     sudah_ada = db.scalar(select(Matkul).where(Matkul.kode == payload.kode))
@@ -69,28 +61,3 @@ def tambah_matkul(payload: MatkulIn, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(matkul)
     return matkul
-
-
-@app.put("/matkul/{kode}", response_model=MatkulOut)
-def ubah_matkul(kode: str, payload: MatkulIn, db: Session = Depends(get_db)):
-    matkul = db.scalar(select(Matkul).where(Matkul.kode == kode))
-    if not matkul:
-        raise HTTPException(status_code=404, detail=f"Matkul {kode} tidak ditemukan")
-
-    matkul.nama = payload.nama
-    matkul.sks = payload.sks
-    matkul.deskripsi = payload.deskripsi
-    db.commit()
-    db.refresh(matkul)
-    return matkul
-
-
-@app.delete("/matkul/{kode}", status_code=204)
-def hapus_matkul(kode: str, db: Session = Depends(get_db)):
-    matkul = db.scalar(select(Matkul).where(Matkul.kode == kode))
-    if not matkul:
-        raise HTTPException(status_code=404, detail=f"Matkul {kode} tidak ditemukan")
-
-    db.delete(matkul)
-    db.commit()
-    return Response(status_code=204)
