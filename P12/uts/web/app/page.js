@@ -93,14 +93,11 @@ export default function Beranda() {
     };
 
     try {
-      const res = await fetch(
-        editId ? `${API}/item/${editId}` : `${API}/item`,
-        {
-          method: editId ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        },
-      );
+      const res = await fetch(editId ? `${API}/item/${editId}` : `${API}/item`, {
+        method: editId ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
       const data = await res.json().catch(() => ({}));
 
       if (res.status === 200 || res.status === 201) {
@@ -139,9 +136,7 @@ export default function Beranda() {
   async function hapusBarang(barang) {
     if (!confirm(`Hapus ${barang.nama} (${barang.kode_alat})?`)) return;
     try {
-      const res = await fetch(`${API}/item/${barang.id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(`${API}/item/${barang.id}`, { method: "DELETE" });
       if (res.status !== 204) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.detail ?? `HTTP ${res.status}`);
@@ -165,9 +160,8 @@ export default function Beranda() {
         <p className="hero-label">Tugas 3 Pemrograman Aplikasi Web</p>
         <h1>Inventaris Laboratorium</h1>
         <p className="hero-sub">
-          Dina Olivia &middot; 124140213 &middot; RA &mdash; dibuat dengan Next.js
-          (App Router). Data diambil dengan <code>fetch</code> dari API FastAPI
-          dan PostgreSQL, bukan dari <code>localStorage</code>.
+          Dina Olivia &middot; 124140213 &middot; RA &mdash; dibuat dengan Next.js.
+          Data diambil langsung dari API FastAPI dan PostgreSQL.
         </p>
       </header>
 
@@ -243,11 +237,7 @@ export default function Beranda() {
               </label>
               <label>
                 Kondisi
-                <select
-                  name="kondisi"
-                  value={form.kondisi}
-                  onChange={ubahInput}
-                >
+                <select name="kondisi" value={form.kondisi} onChange={ubahInput}>
                   <option value="baik">Baik</option>
                   <option value="rusak">Rusak</option>
                   <option value="perlu servis">Perlu servis</option>
