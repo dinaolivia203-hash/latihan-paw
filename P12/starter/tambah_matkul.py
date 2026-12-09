@@ -13,7 +13,7 @@ with Session(engine) as db:
 
     if sudah_ada:
         print(f"{KODE} sudah ada: {sudah_ada.nama} ({sudah_ada.sks} SKS).")
-        print("Data tetap ada karena sebelumnya sudah di-commit ke PostgreSQL.")
+        print("Data tetap ada karena sudah di-commit ke PostgreSQL.")
     else:
         db.add(Matkul(kode=KODE, nama=NAMA, sks=SKS))
         db.commit()
