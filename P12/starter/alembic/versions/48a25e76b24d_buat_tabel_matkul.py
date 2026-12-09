@@ -1,8 +1,8 @@
 """buat tabel matkul
 
-Revision ID: b45e0dcfed0a
+Revision ID: 48a25e76b24d
 Revises: 
-Create Date: 2026-12-09 01:10:45.700106
+Create Date: 2026-12-09 18:25:13.963097
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'b45e0dcfed0a'
+revision: str = '48a25e76b24d'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
