@@ -1,14 +1,20 @@
 import "./globals.css";
+import Layout from "../components/Layout.jsx";
+import { KoleksiProvider } from "../context/KoleksiProvider.jsx";
 
 export const metadata = {
   title: "Inventaris Laboratorium",
-  description: "Website UTS dengan Next.js, FastAPI, dan PostgreSQL.",
+  description: "Website UTS Pengembangan Aplikasi Web.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body>
+        <KoleksiProvider>
+          <Layout>{children}</Layout>
+        </KoleksiProvider>
+      </body>
     </html>
   );
 }
