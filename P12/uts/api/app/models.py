@@ -16,6 +16,7 @@ class Kategori(Base):
 
 class Item(Base):
     __tablename__ = "item"
+
     __table_args__ = (
         CheckConstraint("jumlah >= 0", name="item_jumlah_check"),
         CheckConstraint(
