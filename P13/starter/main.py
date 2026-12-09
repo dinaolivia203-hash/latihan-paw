@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 
@@ -18,7 +19,7 @@ MODE = os.environ.get("LLM_MODE", "tiruan")
 app = FastAPI(title="API Ringkas")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["http://localhost:3000", "http://localhost:3001"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -49,6 +50,8 @@ Aturan:
 async def ringkas(payload: TeksIn):
     """Mode tiruan membalas contoh tetap; mode sungguhan memanggil LLM."""
     if MODE == "tiruan":
+        # Jeda buatan supaya tombol Batal bisa diuji tanpa model sungguhan.
+        await asyncio.sleep(2)
         return Ringkasan(
             poin=[
                 "Pengumuman dibaca dan diringkas menjadi poin pendek.",

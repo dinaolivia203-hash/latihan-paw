@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6f7f9;
+  color: #1f2328;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 0.75rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+#hasil {
+  min-height: 120px;
+  background: #fffefa;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  margin: 1rem 0.5rem 0 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #eef2ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.batal {
+  background: #fee2e2;
+}
+
+.status {
+  color: #555;
+}
+
+.galat {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.label-ai {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
