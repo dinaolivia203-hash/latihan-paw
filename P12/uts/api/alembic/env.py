@@ -1,5 +1,3 @@
-import os
-import sys
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
@@ -7,7 +5,12 @@ from sqlalchemy import pool
 
 from alembic import context
 
+import os
+import sys
+from dotenv import load_dotenv
+
 sys.path.append(os.getcwd())
+load_dotenv()
 
 from app.database import Base
 from app import models  # noqa: F401
